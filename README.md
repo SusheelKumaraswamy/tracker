@@ -5,6 +5,31 @@
 The Protein Tracker shows general, built-in wellness guidance for adult BMI
 categories. No AI service is needed. BMI is a screening measure, not a diagnosis.
 
+## Deploy to Vercel
+
+The Vercel deployment uses a serverless API and a hosted PostgreSQL database.
+It does not use the Docker or local database automatically.
+
+1. Install the [Neon integration](https://vercel.com/marketplace/neon), create
+   a database, and connect it to the project. Select the Production environment,
+   keep credentials sensitive, and leave the connection name empty so the
+   integration provides `DATABASE_URL`.
+2. In Vercel's project environment variables, set `APP_ORIGIN` for Production
+   to the exact public HTTPS origin, for example `https://example.vercel.app`
+   (without a trailing slash). It must match the browser's address.
+3. Deploy the project with its Vercel API files. The first request initializes
+   the database schema. Check `/api/auth/session` on that origin: without a
+   login, it should return `{"authenticated":false}`.
+
+Do not share or commit database credentials. Preview URLs and other domains
+need separate matching `APP_ORIGIN` configuration and isolated databases; the
+single production origin above does not automatically support them. The
+database role needs permission to create and modify tables. Use a dedicated
+database for this deployment, not one concurrently used by another app
+instance that runs database initialization. Open signup is enabled: review
+abuse prevention, backups, access controls, and hosting security before
+sharing the application publicly.
+
 ## Run with Docker
 
 Install Docker with the Compose plugin and start its daemon. Then, from the
